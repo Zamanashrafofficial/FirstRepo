@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT & Claude Privacy Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+    }
+
+    .container {
+      background: white;
+      border-radius: 0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 18px;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    .section {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #667eea;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-logo {
+      font-size: 18px;
+    }
+
+    .toggle-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #667eea;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #667eea;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #5568d3;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #555;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .status-message {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .status-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .status-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #2196F3;
+      padding: 12px;
+      font-size: 11px;
+      color: #0c5460;
+      border-radius: 4px;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #004085;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 11px;
+      color: #888;
+      background: #f8f9fa;
+    }
+
+    .privacy-indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .privacy-on {
+      background: #28a745;
+    }
+
+    .privacy-off {
+      background: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔐 Privacy Manager</h1>
+      <p>Manage ChatGPT & Claude Sessions</p>
+    </div>
+
+    <div class="content">
+      <!-- ChatGPT Section -->
+      <div class="section">
+        <div class="section-title">
+          <span class="service-logo">💬</span>
+          ChatGPT
+        </div>
+
+        <div class="toggle-container">
+          <label class="toggle-label">
+            <span class="privacy-indicator" id="chatgpt-indicator"></span>
+            Hide Chat History
+          </label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="chatgpt-hide-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" id="chatgpt-save">Save Cookies</button>
+          <button class="btn btn-primary" id="chatgpt-load">Load Cookies</button>
+          <button class="btn btn-secondary" id="chatgpt-export">Export</button>
+          <button class="btn btn-secondary" id="chatgpt-import">Import</button>
+        </div>
+
+        <div class="status-message" id="chatgpt-status"></div>
+      </div>
+
+      <!-- Claude Section -->
+      <div class="section">
+        <div class="section-title">
+          <span class="service-logo">🤖</span>
+          Claude
+        </div>
+
+        <div class="toggle-container">
+          <label class="toggle-label">
+            <span class="privacy-indicator" id="claude-indicator"></span>
+            Hide Chat History
+          </label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="claude-hide-toggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="button-group">
+          <button class="btn btn-primary" id="claude-save">Save Cookies</button>
+          <button class="btn btn-primary" id="claude-load">Load Cookies</button>
+          <button class="btn btn-secondary" id="claude-export">Export</button>
+          <button class="btn btn-secondary" id="claude-import">Import</button>
+        </div>
+
+        <div class="status-message" id="claude-status"></div>
+      </div>
+
+      <!-- Info Box -->
+      <div class="info-box">
+        <strong>💡 How to use:</strong>
+        1. Toggle "Hide Chat History" to hide/show chats<br>
+        2. Save cookies when logged in to preserve session<br>
+        3. Load cookies to restore your saved session<br>
+        4. Export/Import for backup or transfer
+      </div>
+    </div>
+
+    <div class="footer">
+      v1.0.0 | Made with ❤️ for Privacy
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

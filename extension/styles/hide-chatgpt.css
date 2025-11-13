@@ -1,0 +1,33 @@
+/* CSS to hide ChatGPT chat history and sidebar */
+
+.privacy-mode-enabled nav[aria-label="Chat history"],
+.privacy-mode-enabled nav.flex.flex-col,
+.privacy-mode-enabled div[data-testid="conversation-history"],
+.privacy-mode-enabled .flex-shrink-0.overflow-x-hidden.bg-token-sidebar-surface-primary {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Hide sidebar */
+.privacy-mode-enabled aside {
+  display: none !important;
+}
+
+/* Hide chat list items */
+.privacy-mode-enabled ol li a,
+.privacy-mode-enabled .group\/conversation-li {
+  display: none !important;
+}
+
+/* Expand main area */
+.privacy-mode-enabled main {
+  margin-left: 0 !important;
+  width: 100% !important;
+}
+
+/* Hide sidebar toggle */
+.privacy-mode-enabled button[aria-label*="sidebar"],
+.privacy-mode-enabled button[aria-label*="Close sidebar"] {
+  display: none !important;
+}

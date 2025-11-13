@@ -1,0 +1,35 @@
+/* CSS to hide Claude chat history and sidebar */
+
+.privacy-mode-enabled div[data-testid="chat-sidebar"],
+.privacy-mode-enabled nav.flex-shrink-0,
+.privacy-mode-enabled .sidebar {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Hide conversation list */
+.privacy-mode-enabled div[role="list"] a[href*="/chat/"],
+.privacy-mode-enabled .conversation-list {
+  display: none !important;
+}
+
+/* Hide chat history items */
+.privacy-mode-enabled .chat-history-item,
+.privacy-mode-enabled a[href*="/chat/"] {
+  display: none !important;
+}
+
+/* Expand main content */
+.privacy-mode-enabled main,
+.privacy-mode-enabled .main-content {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Hide sidebar controls */
+.privacy-mode-enabled button[aria-label*="sidebar"],
+.privacy-mode-enabled .sidebar-toggle {
+  display: none !important;
+}
